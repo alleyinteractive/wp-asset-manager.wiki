@@ -15,7 +15,7 @@ am_enqueue_script(
     'src'         => 'js/script.js',
     'deps'        => [],
     'condition'   => 'global',
-    'load_method' => 'sync', // 'sync', 'inline', 'async', 'defer', 'async-defer'
+    'load_method' => 'sync', // 'sync', 'inline', 'async', 'defer'
     'version'     => '1.0.0',
     'load_hook'   => 'wp_footer',
   ]
@@ -68,6 +68,5 @@ The `am_enqueue_*` functions use the same parameters as their core WordPress enq
 | &emsp; — `sync`        | Use the core`wp_enqueue` function                                   |             |
 | &emsp; — `async`       | Adds the `async` attribute to the enqueue                           |             |
 | &emsp; — `defer`       | Adds the `defer` attribute to the enqueue                           |             |
-| &emsp; — `async-defer` | Adds the `async` and `defer` attributes (scripts only)              |             |
 | &emsp; — `inline`      | Prints the asset inline in the document head                        |             |
 

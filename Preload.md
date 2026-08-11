@@ -54,7 +54,46 @@ Result:
 
 `as` is set to `image` automatically when `imagesrcset` is supplied without one.
 
-`imagesizes` picks from the candidates in `imagesrcset`, so passing it alone does nothing — that raises a `_doing_it_wrong()` notice and the attribute is dropped. A `fetchpriority` other than `auto`, `high`, or `low` is treated the same way.
+### Declaring candidates as an array
+
+`imagesrcset` also accepts an array keyed by descriptor, so each candidate is declared once instead of hand-assembling the string. An integer key becomes a width descriptor; a string key is used as-is, which is how pixel density candidates are declared.
+
+```php
+am_preload(
+  [
+    'handle'      => 'preload-hero',
+    'src'         => 'images/hero.jpg',
+    'imagesrcset' => [
+      480  => 'images/hero-480.jpg',
+      800  => 'images/hero-800.jpg',
+      1600 => 'images/hero-1600.jpg',
+    ],
+    'imagesizes'  => '(max-width: 600px) 480px, 800px',
+  ]
+);
+
+// Densities instead of widths.
+am_preload(
+  [
+    'handle'      => 'preload-logo',
+    'src'         => 'images/logo.png',
+    'imagesrcset' => [
+      '1x' => 'images/logo.png',
+      '2x' => 'images/logo-2x.png',
+    ],
+  ]
+);
+```
+
+A plain list of URLs won't work — without keys there are no descriptors, and sequential indexes would be read as widths. That raises a `_doing_it_wrong()` notice and the attribute is dropped.
+
+### Notices
+
+Each of these raises a `_doing_it_wrong()` notice and drops the attribute rather than printing something the browser will ignore:
+
+* `imagesizes` without `imagesrcset` — sizes picks from the candidates in the srcset, so it has nothing to choose from.
+* A `fetchpriority` other than `auto`, `high`, or `low`.
+* An `imagesrcset` array that isn't keyed by descriptor.
 
 ## Preload Options
 
@@ -67,7 +106,7 @@ Result:
 | `as`            | The `as` attribute's value ([info][preload-types])                  | •           |             |
 | `mime_type`     | The `type` attribute's value ([info][mime-types])                   | •           |             |
 | `media`         | The media attribute value used to conditionally preload the asset   |             | `'all'`     |
-| `imagesrcset`   | Candidate images and their descriptors ([info][imagesrcset])        |             |             |
+| `imagesrcset`   | Candidate images, as a string or keyed by descriptor ([info][imagesrcset]) |      |             |
 | `imagesizes`    | The sizes the image will display at. Requires `imagesrcset`         |             |             |
 | `fetchpriority` | Fetch priority hint. One of `'auto'`, `'high'`, `'low'`             |             |             |
 

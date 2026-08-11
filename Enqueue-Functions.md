@@ -70,3 +70,34 @@ The `am_enqueue_*` functions use the same parameters as their core WordPress enq
 | &emsp; — `defer`       | Adds the `defer` attribute to the enqueue                           |             |
 | &emsp; — `inline`      | Prints the asset inline in the document head                        |             |
 
+## Dependencies
+
+`deps` works the same way it does in core: an asset listed in `deps` is output before the asset that depends on it, and chains are resolved transitively.
+
+```php
+am_enqueue_style(
+  [
+    'handle'      => 'critical-first',
+    'src'         => 'css/critical-first.css',
+    'load_method' => 'inline',
+  ]
+);
+
+// Printed after `critical-first`, regardless of the order these calls are made in.
+am_enqueue_style(
+  [
+    'handle'      => 'critical-second',
+    'deps'        => [ 'critical-first' ],
+    'src'         => 'css/critical-second.css',
+    'load_method' => 'inline',
+  ]
+);
+```
+
+Assets with no dependency between them keep the order they were registered in, so ordering that `deps` doesn't express is preserved.
+
+A couple of things `deps` can't do:
+
+* **Pull an asset onto an earlier hook.** A dependency that loads on `wp_footer` can't be moved up for a dependent on `wp_head` — that raises an `unsafe_load_hook` error instead.
+* **Order assets it doesn't manage.** A dependency on a core handle, or on anything enqueued directly through `wp_enqueue_*`, is left to core.
+

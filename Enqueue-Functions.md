@@ -62,8 +62,8 @@ The `am_enqueue_*` functions use the same parameters as their core WordPress enq
 |:-----------------------|:--------------------------------------------------------------------|:-----------:|
 | `condition`            | The condition for which this asset should load                      | `'global'`  |
 | `load_hook`            |                                                                     | `'wp_head'` |
-| &emsp; — `wp_head`     | Load this asset via `wp_head`                                       |             |
-| &emsp; — `wp_footer`   | Load this asset via `wp_footer`                                     |             |
+| &emsp; — `wp_head`     | Load this script via `wp_head`                                      |            |
+| &emsp; — `wp_footer`   | Load this script via `wp_footer`                                    |            |
 | `load_method`          |                                                                     | `'sync'`    |
 | &emsp; — `sync`        | Use the core`wp_enqueue` function                                   |             |
 | &emsp; — `async`       | Adds the `async` attribute to the enqueue                           |             |

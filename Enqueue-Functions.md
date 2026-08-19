@@ -44,7 +44,7 @@ am_enqueue_style(
     'src'         => 'css/styles.css',
     'deps'        => [],
     'condition'   => 'global',
-    'load_method' => 'async', // 'sync', 'inline', 'async', 'defer'
+    'load_method' => 'async', // 'sync', 'inline', 'async'
     'version'     => '1.0.0',
     'load_hook'   => 'wp_head',
     'media'       => 'all', // 'print', 'screen', or any valid media query
@@ -67,7 +67,7 @@ The `am_enqueue_*` functions use the same parameters as their core WordPress enq
 | `load_method`          |                                                                     | `'sync'`    |
 | &emsp; — `sync`        | Use the core`wp_enqueue` function                                   |             |
 | &emsp; — `async`       | Adds the `async` attribute to the enqueue                           |             |
-| &emsp; — `defer`       | Adds the `defer` attribute to the enqueue                           |             |
+| &emsp; — `defer`       | Adds the `defer` attribute to the enqueue. Scripts only: deprecated for stylesheets since 2.0.0 and treated as `async`. |             |
 | &emsp; — `inline`      | Prints the asset inline in the document head                        |             |
 
 ## Dependencies
